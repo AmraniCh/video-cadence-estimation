@@ -1,0 +1,5 @@
+classe,nb_videos,pct_images_plusieurs_personnes,MAE_Pics,erreur_hz_Pics,MAE_FFT,erreur_hz_FFT,MAE_STFT,erreur_hz_STFT
+JumpRope,5,21.165,2.0,0.1164,1.275,0.1446,0.7379,0.0217
+JumpingJack,5,0.1835,0.2,0.1247,0.025,0.0187,0.0992,0.0301
+BodyWeightSquats,5,20.6309,0.0,0.0036,0.125,0.0127,0.2185,0.019
+Ensemble,15,17.9725,0.7333,0.0816,0.475,0.0587,0.3519,0.0236

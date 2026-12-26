@@ -212,7 +212,7 @@ def experience_fenetre(signaux):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--videos", default=ICI.parent,
+    parser.add_argument("--videos", default="videos",
                         help="dossier où chercher les vidéos (sous-dossiers inclus)")
     args = parser.parse_args()
     SORTIE.mkdir(exist_ok=True)
