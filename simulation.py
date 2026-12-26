@@ -1,23 +1,21 @@
-"""Section 4.4 - Signal simulé, dont la fréquence exacte est connue."""
+"""Section 4.4 - Signal simulé de cadence connue.
+
+x[n] = -cos(phi[n]) + d[n] + b[n]
+"""
 import numpy as np
 
+FS, DUREE, DERIVE = 30.0, 10.0, 0.5
 
-def signal_simule(freq, duree=10.0, fs=25.0, bruit=0.3, harmonique=0.3, graine=0):
-    """Fondamentale + harmonique 2 + dérive lente + bruit blanc gaussien.
-
-    freq  : nombre (rythme constant) ou fonction t -> fréquence en Hz.
-    bruit : écart-type du bruit (la fondamentale a une amplitude de 1).
-    Renvoie (t, x, f_vraie), f_vraie étant la fréquence à chaque instant.
-    """
-    rng = np.random.default_rng(graine)
-    t = np.arange(int(duree * fs)) / fs
-    f = np.broadcast_to(freq(t) if callable(freq) else float(freq), t.shape)
-    phase = 2 * np.pi * np.cumsum(f) / fs + rng.uniform(0, 2 * np.pi)
-    x = np.sin(phase) + harmonique * np.sin(2 * phase + 0.5)
-    x = x + 0.2 * t / duree + bruit * rng.standard_normal(len(t))
-    return t, (x - x.mean()) / x.std(), f
+CAS = {"A": ("rythme constant, 2 Hz", lambda t: np.full(len(t), 2.0)),
+       "B": ("3 Hz puis 2 Hz après 4 s", lambda t: np.where(t < 4, 3.0, 2.0)),
+       "C": ("rythme lent, 0,4 Hz", lambda t: np.full(len(t), 0.4))}
 
 
-def changement_rythme(f1=1.0, f2=2.0, instant=5.0):
-    """Le rythme passe brusquement de f1 à f2 à l'instant donné."""
-    return lambda t: np.where(t < instant, f1, f2)
+def signal_simule(cas, sigma, graine=0):
+    """Renvoie (x, f, N) : signal, cadence vraie f[n] et vrai nombre N."""
+    t = np.arange(int(DUREE * FS)) / FS
+    f = CAS[cas][1](t)
+    phi = 2 * np.pi / FS * np.concatenate(([0], np.cumsum(f)[:-1]))
+    d = np.linspace(0, DERIVE, len(t))
+    b = sigma * np.random.default_rng(graine).standard_normal(len(t))
+    return -np.cos(phi) + d + b, f, f.sum() / FS

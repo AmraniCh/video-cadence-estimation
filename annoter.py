@@ -5,7 +5,8 @@
 d / a : image suivante / précédente     ESPACE : marquer une répétition
 z : annuler la dernière marque          q : terminer
 Marquer toujours la même phase du mouvement (ex. le point le plus bas),
-puis copier la ligne affichée dans verite_terrain.csv.
+puis coller la ligne affichée dans verite_terrain.csv, à la place de
+l'ancienne ligne de cette vidéo.
 """
 import sys
 from pathlib import Path
@@ -42,4 +43,7 @@ while True:
     elif touche == ord("q"):
         break
 cv2.destroyAllWindows()
-print(f"{chemin.name},{' '.join(map(str, sorted(marques)))}")
+marques.sort()
+fs = capture.get(cv2.CAP_PROP_FPS)
+f_ref = (len(marques) - 1) * fs / (marques[-1] - marques[0]) if len(marques) > 1 else 0
+print(f"{chemin.name},{' '.join(map(str, marques))},{len(marques)},{f_ref:.2f}")
