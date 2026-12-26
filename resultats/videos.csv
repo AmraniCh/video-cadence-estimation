@@ -1,0 +1,10 @@
+video,classe,methode,f_ref,f_estimee,erreur_hz,erreur_pct,erreur_comptage,obo
+v_BodyWeightSquats_g01_c02,BodyWeightSquats,Pics,0.3906,0.365,0.0257,6.5693,0.2587,True
+v_BodyWeightSquats_g01_c02,BodyWeightSquats,FFT,0.3906,0.3906,0.0,0.0,0.0,True
+v_BodyWeightSquats_g01_c02,BodyWeightSquats,STFT,0.3906,0.3906,0.0,0.0,0.0,True
+v_JumpRope_g03_c03,JumpRope,Pics,2.6251,2.6382,0.0131,0.4988,0.1285,True
+v_JumpRope_g03_c03,JumpRope,FFT,2.6251,2.3121,0.313,11.9222,3.0702,False
+v_JumpRope_g03_c03,JumpRope,STFT,2.6251,2.6274,0.0023,0.0858,0.0221,True
+v_JumpingJack_g01_c01,JumpingJack,Pics,0.9668,0.999,0.0322,3.3333,0.1,True
+v_JumpingJack_g01_c01,JumpingJack,FFT,0.9668,0.9805,0.0137,1.416,0.0425,True
+v_JumpingJack_g01_c01,JumpingJack,STFT,0.9668,0.9851,0.0183,1.8976,0.0569,True

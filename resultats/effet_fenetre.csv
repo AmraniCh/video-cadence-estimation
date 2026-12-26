@@ -1,0 +1,29 @@
+signal,fenetre_s,precision_hz,MAE_locale
+Simulé (1 puis 2 Hz),1,1.0,0.1561
+Simulé (1 puis 2 Hz),1.5,0.6667,0.0603
+Simulé (1 puis 2 Hz),2,0.5,0.0388
+Simulé (1 puis 2 Hz),3,0.3333,0.034
+Simulé (1 puis 2 Hz),4,0.25,0.0301
+Simulé (1 puis 2 Hz),5,0.2,0.0333
+Simulé (1 puis 2 Hz),6,0.1667,0.0469
+Simulé (1 puis 2 Hz),8,0.125,0.0628
+v_BodyWeightSquats_g01_c02,1,1.0,0.4373
+v_BodyWeightSquats_g01_c02,1.5,0.6667,0.1992
+v_BodyWeightSquats_g01_c02,2,0.5,0.1066
+v_BodyWeightSquats_g01_c02,3,0.3333,0.039
+v_BodyWeightSquats_g01_c02,4,0.25,0.0222
+v_BodyWeightSquats_g01_c02,5,0.2,0.0046
+v_BodyWeightSquats_g01_c02,6,0.1667,0.0026
+v_BodyWeightSquats_g01_c02,8,0.125,0.0
+v_JumpRope_g03_c03,1,1.0,0.0704
+v_JumpRope_g03_c03,1.5,0.6667,0.0745
+v_JumpRope_g03_c03,2,0.5,0.0751
+v_JumpRope_g03_c03,3,0.3333,0.0849
+v_JumpRope_g03_c03,4,0.25,0.0999
+v_JumpRope_g03_c03,5,0.2,0.1159
+v_JumpRope_g03_c03,6,0.1667,0.1386
+v_JumpRope_g03_c03,8,0.125,0.0909
+v_JumpingJack_g01_c01,1,1.0,0.2483
+v_JumpingJack_g01_c01,1.5,0.6667,0.0565
+v_JumpingJack_g01_c01,2,0.5,0.021
+v_JumpingJack_g01_c01,3,0.3333,0.0173
