@@ -16,6 +16,7 @@ from extraction_pose import classe_video, construire_signal, extraire_points
 from methodes import F_MAX, FENETRE, estimer_tout, methode_stft
 from metriques import lire_verite_terrain, mae, reference
 from simulation import CAS, FS, signal_simule
+from matplotlib.transforms import Bbox
 from scipy.signal import detrend
 
 ICI = Path(__file__).resolve().parent
@@ -25,6 +26,9 @@ COULEURS = {"Pics": "#D55E00", "FFT": "#0072B2", "STFT": "#009E73"}
 NB_SIGNAUX = 200
 BRUITS = (0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0)
 DUREES = (1, 1.5, 2, 3, 4, 5, 6)        # fenêtres testées en section 5.3 (s)
+# Section 5.4 : pour chaque vidéo, les méthodes dont on enregistre le graphe seul
+CAS_ERREUR = {"v_JumpRope_g01_c01": ("Pics", "FFT"),
+              "v_BodyWeightSquats_g12_c01": ("STFT",)}
 plt.rcParams.update({"axes.grid": True, "grid.alpha": 0.3, "figure.dpi": 150,
                      "axes.spines.top": False, "axes.spines.right": False})
 
@@ -38,7 +42,7 @@ def ecrire_csv(nom, lignes):
 
 
 def figure_methodes(x, fs, res, titre, fichier, N_vrai, f_vraie=None,
-                    f_ref=None):
+                    f_ref=None, erreurs=()):
     """Une ligne par méthode : pics, spectre FFT, spectrogramme STFT."""
     t, D = np.arange(len(x)) / fs, len(x) / fs
     fig, ax = plt.subplots(3, 1, figsize=(8, 9), layout="constrained")
@@ -62,7 +66,7 @@ def figure_methodes(x, fs, res, titre, fichier, N_vrai, f_vraie=None,
     v = s["freqs"] <= F_MAX
     im = ax[2].pcolormesh(s["t_fenetres"], s["freqs"][v], s["S"][v],
                           shading="nearest", cmap="magma", rasterized=True)
-    fig.colorbar(im, ax=ax[2], label="Amplitude")
+    barre = fig.colorbar(im, ax=ax[2], label="Amplitude")
     ax[2].plot(s["t"], s["f_t"], color="#56E0B0", lw=2, label="cadence STFT")
     if f_vraie is not None:
         ax[2].plot(t, f_vraie, "w--", lw=1.2, label="cadence vraie")
@@ -76,6 +80,12 @@ def figure_methodes(x, fs, res, titre, fichier, N_vrai, f_vraie=None,
               ylim=(0, F_MAX))
     ax[2].legend(fontsize=8, facecolor="0.3", labelcolor="w", loc="upper right")
     fig.savefig(SORTIE / fichier)
+    for m in erreurs:
+        i = METHODES.index(m)
+        axes = [ax[i]] + ([barre.ax] if m == "STFT" else [])
+        zone = Bbox.union([a.get_tightbbox() for a in axes])
+        zone = zone.transformed(fig.dpi_scale_trans.inverted()).padded(0.05)
+        fig.savefig(SORTIE / f"erreur_{m.lower()}.png", bbox_inches=zone)
     plt.close(fig)
 
 
@@ -137,7 +147,7 @@ def experience_videos(dossier, verite):
         res, N, f_ref = estimer_tout(x, fs), v["N"], reference(v, fs)
         nom = chemin.stem.removeprefix("v_")
         figure_methodes(x, fs, res, nom, f"video_{chemin.stem}.png", N,
-                        f_ref=f_ref)
+                        f_ref=f_ref, erreurs=CAS_ERREUR.get(chemin.stem, ()))
         signaux.append((classe, x, fs, N))
         lignes.append({"classe": classe, "video": nom, "images": len(x),
                        "fps": fs, "duree_s": len(x) / fs,
